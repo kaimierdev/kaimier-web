@@ -7,9 +7,9 @@ services:
     ports:
       - "3001:80"
 
-  kapis-platform:
+  kaimier-platform:
     build:
-      context: ./apps/kapis-platform
+      context: ./apps/kaimier-platform
       dockerfile: Dockerfile
     restart: unless-stopped
     ports:
@@ -48,7 +48,7 @@ services:
     restart: unless-stopped
     depends_on:
       - kaimier-site
-      - kapis-platform
+      - kaimier-platform
       - kaimier-admin
       - api-springboot
     ports:

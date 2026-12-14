@@ -52,7 +52,7 @@ importers:
         specifier: ^25.6.0
         version: 25.6.0
 
-  apps/kapis-platform:
+  apps/kaimier-platform:
     dependencies:
       nuxt:
         specifier: ^4.1.3
