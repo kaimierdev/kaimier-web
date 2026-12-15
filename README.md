@@ -6,7 +6,7 @@
 kaimier-web/
 ├── apps/
 │   ├── kaimier-site/     # kaimier.com 官网
-│   └── kaimier-platform/ # 平台（当前域名 kapis.dev）
+│   └── kaimier-platform/ # 平台（dev.kaimier.com 和 kapis.dev）
 ├── backend/
 │   ├── springboot/       # Java API 服务
 │   └── fastapi/          # Python API 服务（预留）
@@ -14,7 +14,8 @@ kaimier-web/
 │   ├── nginx.conf
 │   ├── conf.d/
 │   │   ├── kaimier.com.conf
-│   │   └── kapis.dev.conf
+│   │   ├── kapis.dev.conf
+│   │   └── platform-routes.inc
 │   ├── local/gateway.conf
 │   └── prod/gateway.conf
 ├── compose.yaml
@@ -38,8 +39,14 @@ docker compose up -d --build
 ```
 
 - `kaimier.com` -> `kaimier-site`
-- `kapis.dev` -> `kaimier-platform`
-- `kapis.dev/api/*` -> `api-springboot`
+- `dev.kaimier.com`、`kapis.dev` -> `kaimier-platform`
+- 两个平台域名的 `/api/*` -> `api-springboot`
+
+此前平台只匹配 `kapis.dev` 和 `www.kapis.dev`，访问 `dev.kaimier.com` 会落入默认官网站点。
+两个平台入口共用 `platform-routes.inc`，HTTPS 按域名选择证书。
+部署前用 `sudo certbot certificates` 检查 `kaimier.com` 证书。若未覆盖 `dev.kaimier.com`，
+请沿用原验证方式扩展该证书，保留全部原域名并加入 `dev.kaimier.com`，保持证书路径不变。
+部署后执行 `docker compose exec nginx nginx -t`，并访问 `https://dev.kaimier.com/` 确认平台首页及证书正常。
 
 宿主机端口映射（直连调试时可用；对外入口为 nginx 的 **80**）：
 
