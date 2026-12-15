@@ -1,58 +1,18 @@
 <template>
-  <main class="flex h-screen flex-col overflow-hidden bg-slate-950 text-slate-100">
-    <!-- Header / Global Nav -->
-    <header class="w-full border-b border-slate-800 bg-slate-950">
-      <div class="flex h-16 w-full items-center justify-between px-6 md:px-8">
-        <NuxtLink
-          to="/"
-          class="flex items-center gap-3 rounded-lg outline-none ring-indigo-400/40 transition hover:opacity-90 focus-visible:ring-2"
-        >
-          <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-500/20 text-indigo-200">K</span>
-          <span class="text-sm font-semibold tracking-wide text-slate-100">KAPIS</span>
-        </NuxtLink>
-
-        <div class="flex items-center gap-6 text-sm md:gap-8">
-          <nav class="hidden items-center gap-5 md:flex">
-            <NuxtLink to="/playground" class="text-sky-300 transition hover:text-sky-200">API 플레이그라운드</NuxtLink>
-            <NuxtLink to="/chat" class="text-violet-300 transition hover:text-violet-200">AI 채팅</NuxtLink>
-          </nav>
-          <div class="flex items-center gap-3">
-            <NuxtLink to="/login" class="text-slate-300 transition hover:text-white">로그인</NuxtLink>
-            <NuxtLink
-              to="/signup"
-              class="rounded-lg border border-indigo-500/40 bg-indigo-500/15 px-3 py-1.5 text-indigo-200 transition hover:border-indigo-400/60 hover:bg-indigo-500/25"
-            >
-              회원가입
-            </NuxtLink>
-          </div>
-        </div>
-      </div>
-    </header>
-
-    <!-- Main Debug Workspace -->
-    <section class="flex-1 overflow-hidden p-0">
-      <div ref="debugShellRef" class="debug-shell h-full w-full overflow-hidden border border-slate-800 bg-slate-900 shadow-2xl">
-      <!-- Desktop Toolbar -->
-      <div class="debug-toolbar border-b border-slate-800 px-4 py-3">
-        <div class="flex items-center gap-3">
-          <span class="inline-block h-2 w-2 rounded-full bg-rose-400"></span>
-          <span class="inline-block h-2 w-2 rounded-full bg-amber-300"></span>
-          <span class="inline-block h-2 w-2 rounded-full bg-emerald-400"></span>
-          <p class="text-sm font-medium text-slate-200">KAPIS API Desktop</p>
-        </div>
-      </div>
-
+  <main class="flex h-[var(--view)] flex-col overflow-hidden">
+    <section class="flex-1 overflow-hidden">
+      <div ref="debugShellRef" class="debug-shell h-full w-full overflow-hidden">
       <!-- 3-Pane Layout: Left / Center / Right -->
       <div class="debug-layout" :style="debugLayoutStyle">
         <!-- Left Pane: Workspace -->
-        <aside class="debug-left border-b border-slate-800 bg-slate-950 p-5 md:border-b-0 md:border-r">
-          <p class="text-xs font-semibold tracking-wide text-slate-400">워크스페이스</p>
-          <div class="mt-3 grid grid-cols-3 gap-1 rounded-lg border border-slate-800 bg-slate-900/70 p-1">
+        <aside class="debug-left border-b border-[var(--edge)] bg-[var(--side)] p-5 md:border-b-0 md:border-r">
+          <p class="text-xs font-semibold tracking-normal text-[var(--muted)]">워크스페이스</p>
+          <div class="mt-3 grid grid-cols-3 gap-1 rounded-lg border border-[var(--edge)] bg-[var(--bg)] p-1">
             <button
               v-for="tab in workspaceTabs"
               :key="tab.id"
               class="rounded-md px-2 py-1.5 text-[11px] font-medium transition"
-              :class="workspaceTab === tab.id ? 'bg-sky-500/20 text-sky-200' : 'text-slate-400 hover:bg-slate-800 hover:text-slate-200'"
+              :class="workspaceTab === tab.id ? 'bg-[var(--accent)] text-[var(--blue)]' : 'text-[var(--muted)] hover:bg-[var(--hover)] hover:text-[var(--ink)]'"
               @click="workspaceTab = tab.id"
             >
               {{ tab.label }}
@@ -60,12 +20,12 @@
           </div>
 
           <div v-if="workspaceTab === 'quick'" class="mt-5">
-            <p class="text-xs font-semibold tracking-wide text-slate-400">빠른 요청</p>
+            <p class="text-xs font-semibold tracking-normal text-[var(--muted)]">빠른 요청</p>
             <div class="mt-2 flex flex-wrap gap-2">
               <button
                 v-for="item in quickRequests"
                 :key="item.label"
-                class="rounded-md border border-slate-700 bg-slate-900/70 px-2.5 py-1.5 text-xs text-slate-200 transition hover:border-sky-400/60 hover:text-sky-300"
+                class="rounded-md border border-[var(--edge)] bg-[var(--bg)] px-2.5 py-1.5 text-xs text-[var(--ink)] transition hover:border-[var(--blue)] hover:text-[var(--blue)]"
                 @click="applyQuickRequest(item)"
               >
                 {{ item.label }}
@@ -74,24 +34,24 @@
           </div>
 
           <div v-else-if="workspaceTab === 'modules'" class="mt-5">
-            <p class="text-xs font-semibold tracking-wide text-slate-400">검색</p>
+            <p class="text-xs font-semibold tracking-normal text-[var(--muted)]">검색</p>
             <input
               v-model="moduleQuery"
               type="text"
-              class="mt-2 h-9 w-full rounded-md border border-slate-700 bg-slate-900/70 px-3 text-xs text-slate-100 outline-none placeholder:text-slate-500 focus:border-sky-400/60"
+              class="mt-2 h-9 w-full rounded-md border border-[var(--edge)] bg-[var(--bg)] px-3 text-xs text-[var(--ink)] outline-none placeholder:text-[var(--muted)] focus:border-[var(--blue)]"
               placeholder="모듈 검색"
             />
             <div class="mt-4">
-              <p class="text-xs font-semibold tracking-wide text-slate-400">모듈 목록</p>
+              <p class="text-xs font-semibold tracking-normal text-[var(--muted)]">모듈 목록</p>
               <ul class="mt-2 max-h-28 space-y-1.5 overflow-auto text-xs">
                 <li
                   v-for="module in filteredModules"
                   :key="module"
-                  class="rounded-md border border-slate-800 bg-slate-900/60 px-2.5 py-1.5 text-slate-300"
+                  class="rounded-md border border-[var(--edge)] bg-[var(--bg)] px-2.5 py-1.5 text-[var(--ink)]"
                 >
                   {{ module }}
                 </li>
-                <li v-if="filteredModules.length === 0" class="rounded-md border border-dashed border-slate-700 px-2.5 py-1.5 text-slate-500">
+                <li v-if="filteredModules.length === 0" class="rounded-md border border-dashed border-[var(--edge)] px-2.5 py-1.5 text-[var(--muted)]">
                   검색 결과가 없습니다
                 </li>
               </ul>
@@ -99,23 +59,23 @@
           </div>
 
           <div v-else class="mt-5 space-y-3 text-xs">
-            <div class="rounded-lg border border-slate-800 bg-slate-900/70 p-3">
-              <p class="text-slate-400">현재 작업 공간</p>
-              <p class="mt-1 text-slate-200">Development</p>
+            <div class="rounded-lg border border-[var(--edge)] bg-[var(--bg)] p-3">
+              <p class="text-[var(--muted)]">현재 작업 공간</p>
+              <p class="mt-1 text-[var(--ink)]">Development</p>
             </div>
-            <div class="rounded-lg border border-slate-800 bg-slate-900/70 p-3">
-              <p class="text-slate-400">활성 경로</p>
-              <p class="mt-1 break-all text-slate-200">{{ normalizedPath }}</p>
+            <div class="rounded-lg border border-[var(--edge)] bg-[var(--bg)] p-3">
+              <p class="text-[var(--muted)]">활성 경로</p>
+              <p class="mt-1 break-all text-[var(--ink)]">{{ normalizedPath }}</p>
             </div>
           </div>
 
-          <div class="mt-6 rounded-lg border border-slate-800 bg-slate-900/70 p-3 text-xs text-slate-400">
+          <div class="mt-6 rounded-lg border border-[var(--edge)] bg-[var(--bg)] p-3 text-xs text-[var(--muted)]">
             <p>BASE URL</p>
-            <p class="mt-1 break-all text-sky-400">{{ apiBase }}</p>
+            <p class="mt-1 break-all text-[var(--blue)]">{{ apiBase }}</p>
           </div>
-          <div class="mt-3 rounded-lg border border-slate-800 bg-slate-900/70 p-3 text-xs">
-            <p class="text-slate-400">응답 포맷</p>
-            <p class="mt-1 text-slate-200">JSON</p>
+          <div class="mt-3 rounded-lg border border-[var(--edge)] bg-[var(--bg)] p-3 text-xs">
+            <p class="text-[var(--muted)]">응답 포맷</p>
+            <p class="mt-1 text-[var(--ink)]">JSON</p>
           </div>
         </aside>
 
@@ -123,7 +83,7 @@
         <div class="splitter splitter-left" @mousedown="startResize('left', $event)"></div>
 
         <!-- Center Pane: Request Editor + Response -->
-        <div class="debug-center border-b border-slate-800 md:border-b-0 md:border-r">
+        <div class="debug-center border-b border-[var(--edge)] md:border-b-0 md:border-r">
           <div ref="centerSplitRef" class="center-split" :style="centerSplitStyle">
             <div ref="centerTopRef" class="center-top">
               <!-- Request Session Tabs (Postman-like) -->
@@ -283,8 +243,8 @@
 
             <!-- Response Viewer -->
             <div class="center-bottom">
-              <p class="mb-1 text-xs font-semibold tracking-wide text-slate-400">RESPONSE</p>
-              <pre class="response-scroll flex-1 overflow-auto border border-slate-800 bg-slate-950 p-4 text-xs leading-6 text-slate-200">{{ apiResponseText }}</pre>
+              <p class="mb-1 text-xs font-semibold tracking-normal text-[var(--muted)]">RESPONSE</p>
+              <pre class="response-scroll flex-1 overflow-auto border border-[var(--edge)] bg-[var(--side)] p-4 text-xs leading-6 text-[var(--ink)]">{{ apiResponseText }}</pre>
             </div>
           </div>
         </div>
@@ -294,32 +254,32 @@
 
         <!-- Right Pane: Status Panel -->
         <aside class="debug-right p-4">
-          <p class="text-xs font-semibold tracking-wide text-slate-400">상태 패널</p>
+          <p class="text-xs font-semibold tracking-normal text-[var(--muted)]">상태 패널</p>
           <div class="mt-3 grid gap-3 text-xs">
             <div class="status-card">
-              <p class="text-slate-400">상태</p>
-              <p v-if="apiOk" class="mt-1 text-emerald-400">정상 연결</p>
-              <p v-else class="mt-1 text-rose-400">연결 실패</p>
+              <p class="text-[var(--muted)]">상태</p>
+              <p v-if="apiOk" class="mt-1 text-[var(--success)]">정상 연결</p>
+              <p v-else class="mt-1 text-[var(--danger)]">연결 실패</p>
             </div>
             <div class="status-card">
-              <p class="text-slate-400">마지막 요청</p>
-              <p class="mt-1 text-slate-200">{{ lastRequestLabel }}</p>
+              <p class="text-[var(--muted)]">마지막 요청</p>
+              <p class="mt-1 text-[var(--ink)]">{{ lastRequestLabel }}</p>
             </div>
             <div class="status-card">
-              <p class="text-slate-400">점검 시간</p>
-              <p class="mt-1 text-slate-200">{{ lastCheckedAt }}</p>
+              <p class="text-[var(--muted)]">점검 시간</p>
+              <p class="mt-1 text-[var(--ink)]">{{ lastCheckedAt }}</p>
             </div>
             <div class="status-card">
-              <p class="text-slate-400">오류 메시지</p>
-              <p class="mt-1 break-words text-slate-200">{{ apiError || '-' }}</p>
+              <p class="text-[var(--muted)]">오류 메시지</p>
+              <p class="mt-1 break-words text-[var(--ink)]">{{ apiError || '-' }}</p>
             </div>
             <div class="status-card">
-              <p class="text-slate-400">응답 길이</p>
-              <p class="mt-1 text-slate-200">{{ apiResponseText.length }} chars</p>
+              <p class="text-[var(--muted)]">응답 길이</p>
+              <p class="mt-1 text-[var(--ink)]">{{ apiResponseText.length }} chars</p>
             </div>
             <div class="status-card">
-              <p class="text-slate-400">환경</p>
-              <p class="mt-1 text-slate-200">Development</p>
+              <p class="text-[var(--muted)]">환경</p>
+              <p class="mt-1 text-[var(--ink)]">Development</p>
             </div>
           </div>
         </aside>
@@ -707,8 +667,8 @@ const startVerticalResize = (event) => {
 
 /* Page Meta / Lifecycle */
 useSeoMeta({
-  title: 'KAPIS.dev API 플레이그라운드',
-  description: 'KAPIS API 플레이그라운드 워크스페이스',
+  title: 'Kaimier API 플레이그라운드',
+  description: 'Kaimier API 플레이그라운드 워크스페이스',
 })
 
 onMounted(() => {
@@ -748,7 +708,7 @@ const markActiveSessionSaved = () => {
   align-items: center;
   gap: 0;
   overflow-x: auto;
-  border: 1px solid #334155;
+  border: 1px solid var(--edge);
   border-radius: 8px 8px 0 0;
 }
 
@@ -760,26 +720,26 @@ const markActiveSessionSaved = () => {
   max-width: 280px;
   height: 34px;
   border: none;
-  border-right: 1px solid #334155;
+  border-right: 1px solid var(--edge);
   border-top: 2px solid transparent;
   border-radius: 0;
-  background: #0f172a;
-  color: #cbd5e1;
+  background: var(--bg);
+  color: var(--ink);
   padding: 0 10px;
   transition: all 0.15s ease;
   cursor: pointer;
 }
 
 .http-tab-btn-active {
-  border-top-color: #38bdf8;
-  background: #13243a;
-  color: #e0f2fe;
+  border-top-color: var(--blue);
+  background: var(--accent);
+  color: var(--blue);
 }
 
 .http-tab-method {
   font-size: 11px;
   font-weight: 700;
-  color: #4ade80;
+  color: var(--success);
   flex: 0 0 auto;
 }
 
@@ -795,10 +755,10 @@ const markActiveSessionSaved = () => {
   flex: 1 1 auto;
   min-width: 0;
   height: 24px;
-  border: 1px solid #475569;
+  border: 1px solid var(--edge);
   border-radius: 6px;
-  background: #020617;
-  color: #e2e8f0;
+  background: var(--side);
+  color: var(--ink);
   font-size: 12px;
   padding: 0 8px;
   outline: none;
@@ -819,7 +779,7 @@ const markActiveSessionSaved = () => {
   border: none;
   border-radius: 999px;
   background: transparent;
-  color: #94a3b8;
+  color: var(--muted);
   font-size: 14px;
   line-height: 1;
   padding: 0;
@@ -828,7 +788,7 @@ const markActiveSessionSaved = () => {
 
 .http-tab-close:hover {
   background: rgba(71, 85, 105, 0.4);
-  color: #e2e8f0;
+  color: var(--ink);
 }
 
 .http-tab-add {
@@ -836,9 +796,9 @@ const markActiveSessionSaved = () => {
   width: 34px;
   height: 34px;
   border: none;
-  border-right: 1px solid #334155;
-  background: #0f172a;
-  color: #cbd5e1;
+  border-right: 1px solid var(--edge);
+  background: var(--bg);
+  color: var(--ink);
   font-size: 18px;
   line-height: 1;
   cursor: pointer;
@@ -849,8 +809,8 @@ const markActiveSessionSaved = () => {
   width: 44px;
   height: 34px;
   border: none;
-  background: #0f172a;
-  color: #cbd5e1;
+  background: var(--bg);
+  color: var(--ink);
   font-size: 12px;
   letter-spacing: 1px;
   cursor: pointer;
@@ -864,9 +824,9 @@ const markActiveSessionSaved = () => {
 
 /* Request Bar */
 .request-bar {
-  border: 1px solid #2b3a50;
+  border: 1px solid var(--edge);
   border-radius: 6px;
-  background: #0b1322;
+  background: var(--bg);
   padding: 6px;
 }
 
@@ -875,36 +835,36 @@ const markActiveSessionSaved = () => {
   align-items: center;
   gap: 8px;
   min-height: 34px;
-  border: 1px solid #334155;
-  background: #0f172a;
+  border: 1px solid var(--edge);
+  background: var(--bg);
   padding: 6px 10px;
   font-size: 12px;
-  color: #cbd5e1;
+  color: var(--ink);
   white-space: nowrap;
   overflow: hidden;
 }
 
 .status-inline-path {
-  background: #0b1220;
-  color: #cbd5e1;
+  background: var(--bg);
+  color: var(--ink);
   padding: 4px 8px;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .status-inline-time {
-  color: #94a3b8;
+  color: var(--muted);
 }
 
 .status-inline-ok {
   margin-left: auto;
-  color: #34d399;
+  color: var(--success);
   font-weight: 600;
 }
 
 .status-inline-error {
   margin-left: auto;
-  color: #fb7185;
+  color: var(--danger);
   overflow: hidden;
   text-overflow: ellipsis;
 }
@@ -923,15 +883,15 @@ const markActiveSessionSaved = () => {
   gap: 6px;
   margin-bottom: 0;
   padding: 4px;
-  border: 1px solid #243246;
+  border: 1px solid var(--edge);
   border-bottom: none;
-  background: #0b1322;
+  background: var(--bg);
 }
 
 .request-tab-btn {
-  border: 1px solid #273449;
-  background: #0f1b2e;
-  color: #a9b8cc;
+  border: 1px solid var(--edge);
+  background: var(--side);
+  color: var(--muted);
   font-size: 12px;
   font-weight: 500;
   line-height: 1;
@@ -941,24 +901,24 @@ const markActiveSessionSaved = () => {
 }
 
 .request-tab-btn-active {
-  border-color: #38bdf8;
-  color: #e0f2fe;
-  background: linear-gradient(180deg, #0b3a5f, #0a2f4d);
+  border-color: var(--blue);
+  color: var(--blue);
+  background: var(--accent);
   box-shadow: inset 0 1px 0 rgba(186, 230, 253, 0.25);
   position: relative;
   z-index: 2;
   margin-bottom: -1px;
-  border-bottom-color: #0b1322;
+  border-bottom-color: var(--bg);
 }
 
 .request-tab-btn:hover {
-  border-color: #3b4f68;
-  color: #d6e2f0;
+  border-color: var(--edge);
+  color: var(--ink);
 }
 
 .request-tab-panel {
-  border: 1px solid #2b3a50;
-  background: linear-gradient(180deg, #0b1322, #0a1220);
+  border: 1px solid var(--edge);
+  background: var(--side);
   padding: 12px;
   margin-bottom: 0;
   flex: 1;
@@ -981,9 +941,9 @@ const markActiveSessionSaved = () => {
 .kv-input {
   width: 100%;
   height: 38px;
-  border: 1px solid #34475f;
-  background: #0f1a2d;
-  color: #e8f0fa;
+  border: 1px solid var(--edge);
+  background: var(--bg);
+  color: var(--ink);
   padding: 0 12px;
   outline: none;
 }
@@ -991,9 +951,9 @@ const markActiveSessionSaved = () => {
 .kv-add,
 .kv-remove {
   height: 38px;
-  border: 1px solid #3a4e68;
-  background: #122034;
-  color: #d8e3ef;
+  border: 1px solid var(--edge);
+  background: var(--hover);
+  color: var(--ink);
   font-size: 12px;
   transition: all 0.15s ease;
 }
@@ -1007,14 +967,14 @@ const markActiveSessionSaved = () => {
 
 .kv-add:hover,
 .kv-remove:hover {
-  border-color: #4f6582;
-  background: #162741;
+  border-color: var(--edge);
+  background: var(--hover);
 }
 
 .kv-input:focus,
 .tab-textarea:focus,
 .tab-select:focus {
-  border-color: #38bdf8;
+  border-color: var(--blue);
   box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25);
 }
 
@@ -1025,9 +985,9 @@ const markActiveSessionSaved = () => {
 .tab-textarea {
   width: 100%;
   min-height: 110px;
-  border: 1px solid #475569;
-  background: #0f172a;
-  color: #e2e8f0;
+  border: 1px solid var(--edge);
+  background: var(--bg);
+  color: var(--ink);
   padding: 10px;
   outline: none;
 }
@@ -1042,14 +1002,14 @@ const markActiveSessionSaved = () => {
   flex-direction: column;
   gap: 6px;
   font-size: 12px;
-  color: #94a3b8;
+  color: var(--muted);
 }
 
 .tab-select {
   height: 36px;
-  border: 1px solid #475569;
-  background: #0f172a;
-  color: #e2e8f0;
+  border: 1px solid var(--edge);
+  background: var(--bg);
+  color: var(--ink);
   padding: 0 10px;
   outline: none;
 }
@@ -1059,7 +1019,7 @@ const markActiveSessionSaved = () => {
   align-items: center;
   gap: 8px;
   font-size: 12px;
-  color: #cbd5e1;
+  color: var(--ink);
 }
 
 .method-wrap,
@@ -1072,9 +1032,9 @@ const markActiveSessionSaved = () => {
   width: 100%;
   height: 100%;
   border-radius: 4px;
-  border: 1px solid #d1d5db;
-  background: #ffffff;
-  color: #065f46;
+  border: 1px solid var(--edge);
+  background: var(--bg);
+  color: var(--success);
   font-weight: 600;
   padding: 0 8px;
   outline: none;
@@ -1083,21 +1043,21 @@ const markActiveSessionSaved = () => {
 .url-input {
   width: 100%;
   border-radius: 4px;
-  border: 1px solid #d1d5db;
-  background: #ffffff;
-  color: #0f172a;
+  border: 1px solid var(--edge);
+  background: var(--bg);
+  color: var(--ink);
   padding: 0 10px;
   outline: none;
 }
 
 .url-input::placeholder {
-  color: #94a3b8;
+  color: var(--muted);
 }
 
 .send-btn {
   border-radius: 4px;
   border: 1px solid #1d4ed8;
-  background: #1677ff;
+  background: #335ff0;
   color: #ffffff;
   font-weight: 600;
 }
@@ -1117,13 +1077,13 @@ const markActiveSessionSaved = () => {
 .splitter {
   width: 4px;
   cursor: col-resize;
-  background: #0f172a;
-  border-left: 1px solid #1e293b;
-  border-right: 1px solid #1e293b;
+  background: var(--bg);
+  border-left: 1px solid var(--edge);
+  border-right: 1px solid var(--edge);
 }
 
 .splitter:hover {
-  background: #1e293b;
+  background: var(--edge);
 }
 
 .debug-left,
@@ -1133,7 +1093,7 @@ const markActiveSessionSaved = () => {
 }
 
 .debug-right {
-  background: #020617;
+  background: var(--side);
   overflow: auto;
 }
 
@@ -1142,9 +1102,7 @@ const markActiveSessionSaved = () => {
   flex-direction: column;
 }
 
-.debug-toolbar {
-  flex: 0 0 auto;
-}
+.debug-layout > * { min-width: 0; }
 
 .debug-left,
 .debug-center {
@@ -1214,16 +1172,16 @@ const markActiveSessionSaved = () => {
 .splitter-horizontal {
   height: 2px;
   cursor: row-resize;
-  background: #1e293b;
+  background: var(--edge);
 }
 
 .splitter-horizontal:hover {
-  background: #334155;
+  background: var(--edge);
 }
 
 .status-card {
   border: 1px solid rgba(71, 85, 105, 0.45);
-  background: linear-gradient(180deg, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.75));
+  background: var(--side);
   border-radius: 10px;
   padding: 12px;
   box-shadow: inset 0 1px 0 rgba(148, 163, 184, 0.08);
@@ -1231,7 +1189,19 @@ const markActiveSessionSaved = () => {
 
 @media (max-width: 1023px) {
   .debug-layout {
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+  }
+  .debug-layout > * { flex: none; }
+  .center-split {
+    grid-template-rows: auto minmax(240px, auto) !important;
+    height: auto;
+  }
+  .center-top { min-height: 350px; }
+  .debug-center { order: -1; }
+  .debug-left, .debug-right {
+    border-top: 1px solid var(--edge);
   }
 
   .splitter {

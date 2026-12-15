@@ -3,8 +3,7 @@
 @tailwind utilities;
 
 html {
-  overflow-y: scroll;
-  scrollbar-gutter: stable;
+
   /* Firefox: 얇은 스크롤바, 트랙 투명 */
   scrollbar-width: thin;
   scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
@@ -33,3 +32,58 @@ html:hover::-webkit-scrollbar-thumb {
 html::-webkit-scrollbar-thumb:hover {
   background-color: rgba(148, 163, 184, 0.58);
 }
+
+.platform {
+  --top: 66px;
+  --view: calc(100dvh - var(--top));
+  --success: #087752;
+  --danger: #c63852;
+  --bg: white;
+  --side: #f7f8fa;
+  --ink: #191c24;
+  --muted: #707582;
+  --edge: #e6e8ed;
+  --hover: #edeff4;
+  --accent: #e7eeff;
+  --blue: #305eea;
+  --shadow: #1a294011;
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100dvh;
+  font-family: "Segoe UI", "Malgun Gothic", sans-serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.platform.dark {
+  --success: #52dfa7;
+  --danger: #ff8496;
+
+  color-scheme: dark;
+  --bg: #1b1c20;
+  --ink: #f2f3f7;
+  --side: #141518;
+  --edge: #35373e;
+  --muted: #aaafbd;
+  --hover: #303238;
+  --blue: #95b6ff;
+  --accent: #243355;
+  --shadow: #0004;
+}
+.platform .primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #335ff0;
+  color: white;
+  padding: 9px 15px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+.platform .primary:hover { background: #2547be }
+.account-page {
+  min-height: var(--view);
+  display:grid;
+  place-items:center;
+  padding:24px;
+}
+@media (max-width:850px){.platform{--top:58px}}

@@ -9,4 +9,5 @@ COPY . .
 RUN pnpm build
 
 FROM nginx:1.27-alpine
+COPY redirects.conf /etc/nginx/conf.d/redirects.conf
 COPY --from=builder /app/.output/public /usr/share/nginx/html

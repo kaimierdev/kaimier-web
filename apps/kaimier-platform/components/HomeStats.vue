@@ -1,12 +1,12 @@
 <template>
-  <section class="mt-12 grid gap-4 sm:grid-cols-3">
+  <section class="mt-5 grid grid-cols-3 border-y border-[var(--edge)] py-6 text-center">
     <article
       v-for="item in stats"
       :key="item.label"
-      class="rounded-xl border border-slate-800 bg-slate-900/70 p-5"
+      class="px-2"
     >
-      <p class="text-3xl font-semibold text-indigo-300">{{ item.value }}</p>
-      <p class="mt-1 text-slate-300">{{ item.label }}</p>
+      <p class="text-2xl md:text-3xl font-semibold text-[var(--blue)]">{{ item.value }}</p>
+      <p class="mt-1 text-xs md:text-sm text-[var(--muted)]">{{ item.label }}</p>
     </article>
   </section>
 </template>
