@@ -36,7 +36,7 @@ importers:
         specifier: ^2.2.10
         version: 2.2.12(typescript@5.9.3)
 
-  apps/kaimier-platform:
+  apps/kapis-platform:
     dependencies:
       highlight.js:
         specifier: ^11.13.0

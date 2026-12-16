@@ -6,7 +6,7 @@
 kaimier-web/
 ├── apps/
 │   ├── kaimier-site/     # kaimier.com 官网
-│   └── kaimier-platform/ # 平台（dev.kaimier.com 和 kapis.dev）
+│   └── kapis-platform/ # 平台（dev.kaimier.com 和 kapis.dev）
 ├── backend/
 │   ├── springboot/       # Java API 服务
 │   └── fastapi/          # Python API 服务（预留）
@@ -27,7 +27,7 @@ kaimier-web/
 ```bash
 pnpm install
 pnpm --filter kaimier-site dev
-pnpm --filter kaimier-platform dev
+pnpm --filter kapis-platform dev
 cd backend/springboot
 mvn spring-boot:run
 ```
@@ -39,7 +39,7 @@ docker compose up -d --build
 ```
 
 - `kaimier.com` -> `kaimier-site`
-- `dev.kaimier.com`、`kapis.dev` -> `kaimier-platform`
+- `dev.kaimier.com`、`kapis.dev` -> `kapis-platform`
 - 两个平台域名的 `/api/*` -> `api-springboot`
 
 此前平台只匹配 `kapis.dev` 和 `www.kapis.dev`，访问 `dev.kaimier.com` 会落入默认官网站点。
@@ -54,7 +54,7 @@ docker compose up -d --build
 |------|------------|----------|
 | nginx | 80 | 80 |
 | kaimier-site | 3001 | 80 |
-| kaimier-platform | 3002 | 80 |
+| kapis-platform | 3002 | 80 |
 | api-springboot | 8080 | 8080 |
 
 部署前请确保宿主机 **80 未被占用**（若曾装过系统 Nginx，需先 `sudo systemctl stop nginx` 等）。
