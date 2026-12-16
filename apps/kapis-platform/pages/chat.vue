@@ -22,7 +22,7 @@ import {
 } from 'lucide-vue-next'
 import { starters, useChatPreview } from '../composables/useChatPreview'
 
-useSeoMeta({ title: 'Kaimier AI | 채팅' })
+useSeoMeta({ title: 'Kapis AI | 채팅' })
 const { threads, active, warning, busy, select, remove, send, stop, save } = useChatPreview()
 const icons = [CodeXml, PenLine, Lightbulb, FileText]
 const colors = ['#3876f6', '#a562eb', '#e69b15', '#19a883']
@@ -167,13 +167,13 @@ function clearHistory() {
     <section class="workspace">
       <div class="chat-tools">
         <button class="expand" title="사이드바 열기" @click="toggleSide"><PanelLeft /></button>
-        <strong>Kaimier AI</strong><span class="preview">미리보기</span>
+        <strong>Kapis AI</strong><span class="preview">미리보기</span>
         <button v-if="active" title="새 채팅" @click="openChat()"><SquarePen /></button>
       </div>
       <section v-if="active" ref="log" class="log">
         <article v-for="(turn, i) in active.turns" :key="i">
           <p class="question">{{ turn.question }}</p>
-          <div class="author"><img src="/kaimier-ai.svg" alt="" />Kaimier AI</div>
+          <div class="author"><img src="/kapis-ai.svg" alt="" />Kapis AI</div>
           <ChatMarkdown :text="turn.answer || (busy ? '…' : '응답이 중지되었습니다.')" />
           <button v-if="turn.answer" title="답변 복사" @click="copy(turn.answer, i)">
             <component :is="copied === i ? Check : Copy" :size="16" />
@@ -182,7 +182,7 @@ function clearHistory() {
       </section>
       <div class="dock" :class="{ welcome: !active }">
         <template v-if="!active">
-          <img class="mark" src="/kaimier-ai.svg" alt="" />
+          <img class="mark" src="/kapis-ai.svg" alt="" />
           <h1>무엇을 도와드릴까요?</h1>
         </template>
         <form @submit.prevent="submit">
@@ -230,7 +230,7 @@ function clearHistory() {
           </button>
         </div>
       </div>
-      <footer>{{ warning || 'Kaimier AI 미리보기에서는 예시 답변이 제공됩니다.' }}</footer>
+      <footer>{{ warning || 'Kapis AI 미리보기에서는 예시 답변이 제공됩니다.' }}</footer>
     </section>
   </main>
 </template>

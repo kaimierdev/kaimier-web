@@ -175,7 +175,7 @@
                   <textarea
                     v-model="requestBody"
                     class="tab-textarea"
-                    placeholder='JSON 본문을 입력하세요. 예) { "name": "kaimier" }'
+                    placeholder='JSON 본문을 입력하세요. 예) { "name": "kapis" }'
                   ></textarea>
                 </div>
 
@@ -667,8 +667,8 @@ const startVerticalResize = (event) => {
 
 /* Page Meta / Lifecycle */
 useSeoMeta({
-  title: 'Kaimier API 플레이그라운드',
-  description: 'Kaimier API 플레이그라운드 워크스페이스',
+  title: 'Kapis API 플레이그라운드',
+  description: 'Kapis API 플레이그라운드 워크스페이스',
 })
 
 onMounted(() => {

@@ -4,8 +4,8 @@ import { SquareTerminal, MessagesSquare } from 'lucide-vue-next'
 
 <template>
   <section class="flex flex-col items-center text-center py-6 md:py-12">
-    <img src="/kaimier-ai.svg" alt="" class="w-14 mb-6">
-    <h1 class="text-3xl md:text-5xl font-bold">Kaimier</h1>
+    <img src="/kapis-ai.svg" alt="" class="w-14 mb-6">
+    <h1 class="text-3xl md:text-5xl font-bold">Kapis</h1>
     <p class="mt-4 text-lg md:text-xl font-medium">AI 기반 API 개발 플랫폼</p>
     <p class="mt-3 text-[var(--muted)]">API 요청을 테스트하고, AI 채팅에서 코드와 문서 예제를 살펴보세요.</p>
     <div class="mt-7 flex flex-wrap justify-center gap-3 text-sm">

@@ -14,7 +14,7 @@ const links = [
 
 <template>
   <header class="top" @keydown.esc="open=false">
-    <NuxtLink class="logo" to="/" @click="open=false"><img src="/kaimier-ai.svg" alt="">Kaimier</NuxtLink>
+    <NuxtLink class="logo" to="/" @click="open=false"><img src="/kapis-ai.svg" alt="">Kapis</NuxtLink>
     <button v-if="open" class="scrim" aria-label="닫기" @click="open=false" />
     <nav id="platform-nav" :class="{ open }" aria-label="메인 메뉴">
       <NuxtLink v-for="link in links" :key="link.path" :to="link.path" @click="open=false">

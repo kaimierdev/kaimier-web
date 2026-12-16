@@ -12,7 +12,7 @@
 
 <script setup>
 useSeoMeta({
-  title: 'Kaimier',
+  title: 'Kapis',
   description: 'AI 기반 API 자동화 플랫폼',
 })
 
